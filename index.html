@@ -193,6 +193,10 @@ button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulatio
 .abtn.ok{background:#40c057;color:#fff;box-shadow:0 6px 0 #2b8a3e;min-width:150px}
 .abtn.go{background:#7b61ff;color:#fff;box-shadow:0 6px 0 #5940d6;min-width:150px}
 .abcCtl .arrow{width:72px;height:72px;font-size:34px}
+.abtn.say{background:#4dabf7;color:#fff;box-shadow:0 6px 0 #1c7ed6;min-width:120px}
+.abcSide{cursor:pointer}
+.abtn.pulse{animation:abcPulse 1s ease-in-out infinite}
+@keyframes abcPulse{50%{transform:scale(1.12);box-shadow:0 0 0 10px rgba(64,192,87,.35),0 6px 0 #2b8a3e}}
 #abcw[data-mode=test] .learnOnly{display:none}
 @media (orientation:portrait){
   .abcMain{flex-direction:column}
@@ -205,7 +209,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulatio
 @media (max-width:640px){
   .abtn{min-width:54px;height:64px;font-size:24px;padding:0 4px;border-radius:16px}
   .abtn small{font-size:11px}
-  .abtn.ok,.abtn.go{min-width:80px}
+  .abtn.ok,.abtn.go,.abtn.say{min-width:80px}
   .abcCtl{gap:6px}
   .abcCtl .arrow{display:none}
   .abcFb{min-width:min(280px,86%)}
@@ -491,7 +495,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulatio
   </div>
   <div class="abcCtl">
     <button class="arrow learnOnly" id="abcPrev" aria-label="Anterior">◀</button>
-    <button class="abtn" id="abcSay">🔊<small>Repetir</small></button>
+    <button class="abtn say" id="abcSay">🔊<small>Escuchar</small></button>
     <button class="abtn learnOnly" id="abcShow">👀<small>Ver cómo</small></button>
     <button class="abtn" id="abcClear">🧽<small>Borrar</small></button>
     <button class="abtn go" id="abcGo">✏️<small>¡Yo!</small></button>
@@ -676,16 +680,17 @@ function pickVoice() {
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 // parts: [[texto, 'es'|'en'], ...] se dicen seguidas (p. ej. inglés y luego español)
 function sayQ(parts, rate = .9) {
+  sayQ.tok = (sayQ.tok || 0) + 1;
   if (!S.sound || !parts.length || !('speechSynthesis' in window)) return;
   try {
     speechSynthesis.cancel();
-    for (const [text, lang = 'es'] of parts) {
+    for (const [text, lang = 'es', pr] of parts) {
       if (!text) continue;
       const u = new SpeechSynthesisUtterance(text);
       const v = voices[lang];
       u.lang = v ? v.lang : (lang === 'en' ? 'en-US' : 'es-MX');
       if (v) u.voice = v;
-      u.rate = lang === 'en' ? rate * .92 : rate; u.pitch = 1.15;
+      u.rate = pr || (lang === 'en' ? rate * .92 : rate); u.pitch = 1.15;
       speechSynthesis.speak(u);
     }
   } catch (e) {}
@@ -2091,7 +2096,6 @@ async function padAnimate(def, keepGuide) {
     const s = strokes[si];
     // 1) muestra el punto donde empieza este trazo (y dice el número)
     tone(500 + si * 120, 0, .1, 'triangle', .1);
-    if (strokes.length > 1) say(EN_COUNT[si] || String(si + 1), .9, 'en');
     const t0 = performance.now();
     while (performance.now() - t0 < 900) {
       paint(si, 0, 1 + .18 * Math.sin((performance.now() - t0) / 90));
@@ -2186,6 +2190,7 @@ function padPos(e) { const r = $('#abcCv').getBoundingClientRect(); return { x: 
 $('#abcCv').addEventListener('pointerdown', e => {
   e.preventDefault();
   if (PAD.busy || PAD.pid !== null || ABCW.locked) return;
+  clearTimeout(abcIdleTimer); $('#abcOk').classList.remove('pulse');
   PAD.pid = e.pointerId;
   try { $('#abcCv').setPointerCapture(e.pointerId); } catch (_) {}
   PAD.overlay = null;
@@ -2199,7 +2204,25 @@ $('#abcCv').addEventListener('pointermove', e => {
   ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1c7ed6'; ctx.lineWidth = Math.max(6, PAD.u * 5.5);
   padStrokePath(ctx, s.slice(-evs.length - 1));
 });
-const padUp = e => { if (e.pointerId !== PAD.pid) return; PAD.pid = null; PAD.cur = null; if (TR.on) traceCheck(); };
+const padUp = e => { if (e.pointerId !== PAD.pid) return; PAD.pid = null; PAD.cur = null; if (TR.on) traceCheck(); else abcIdle(); };
+// Cuando deja de escribir: en "Solo" califica solo; en el test le recuerda tocar Listo
+let abcIdleTimer = null;
+function abcIdle() {
+  clearTimeout(abcIdleTimer);
+  if (ABCW.locked || PAD.busy || padInk() < PAD.u * 15) return;
+  const g = gen, ch = ABCW.list[ABCW.i];
+  if (ABCW.mode === 'learn' && ABCW.step === 3) {
+    // si ya se reconoce bien, califica rápido; si no, espera más por si le falta un trazo
+    const r = abcEval(PAD.strokes, ch, abcIsLower(ch) ? 'lower' : 'upper');
+    abcIdleTimer = setTimeout(() => { if (g === gen && PAD.pid === null && !ABCW.locked && ABCW.step === 3) abcCheckLearn(); }, r.ok ? 1000 : 3200);
+  } else if (ABCW.mode === 'test' && !ABCW.answered) {
+    abcIdleTimer = setTimeout(() => {
+      if (g !== gen || PAD.pid !== null || ABCW.answered) return;
+      $('#abcOk').classList.add('pulse');
+      if (!ABCW.reminded) { ABCW.reminded = true; say('¿Terminaste? Toca el botón verde.'); }
+    }, 4000);
+  }
+}
 $('#abcCv').addEventListener('pointerup', padUp);
 $('#abcCv').addEventListener('pointercancel', padUp);
 const padInk = () => PAD.strokes.reduce((a, s) => a + s.slice(1).reduce((b, p, i) => b + Math.hypot(p.x - s[i].x, p.y - s[i].y), 0), 0);
@@ -2292,12 +2315,23 @@ function abcRenderLearnSide() {
     `<button class="abcStep ${ABCW.step === k + 1 ? 'on' : ''} ${ABCW.step > k + 1 ? 'done' : ''}" data-step="${k + 1}">${em} ${t}</button>`).join('');
   $('#abcScore').textContent = `${ABCW.i + 1} / ${ABCW.list.length}`;
 }
-function abcSayLetter() {
-  const ch = ABCW.list[ABCW.i], up = ch.toUpperCase(), word = ABC_WORD[up][1];
-  sayQ([[`${abcCaseLabel(ch)}. ${abcName(ch)} is for ${word}.`, 'en']]);
+// Dice SOLO el nombre de la letra en inglés, despacio, dos veces con una pausa
+const ABC_RATE = .6;
+const abcL = ch => [abcName(ch), 'en', ABC_RATE];
+async function abcSpeakLetter(ch, pre = []) {
+  sayQ([...pre, abcL(ch)]);
+  const tok = sayQ.tok;
+  await waitSpeech(6000);
+  await sleep(900);
+  if (tok !== sayQ.tok) return; // ya se dijo otra cosa
+  sayQ([abcL(ch)]);
+  const tok2 = sayQ.tok;
+  await waitSpeech(4000);
+  return tok2 === sayQ.tok;
 }
+function abcSayLetter() { return abcSpeakLetter(ABCW.list[ABCW.i]); }
 async function abcLearnStep(step) {
-  gen++; PAD.busy = false; TR.on = false;
+  gen++; PAD.busy = false; TR.on = false; clearTimeout(abcIdleTimer);
   const g = gen;
   ABCW.step = step; ABCW.locked = false;
   const ch = ABCW.list[ABCW.i];
@@ -2309,16 +2343,16 @@ async function abcLearnStep(step) {
   PAD.guide = step === 2 ? abcDef(ch) : null;
   padSize(); padClear();
   if (step === 1) {
-    abcSayLetter();
-    await waitSpeech(); if (g !== gen) return;
-    await sleep(300); if (g !== gen) return;
+    await abcSayLetter(); if (g !== gen) return;
+    await sleep(400); if (g !== gen) return;
     await padAnimate(abcDef(ch), true); if (g !== gen) return;
     sayQ([['¡Ahora tú! Toca el lápiz.', 'es']]);
   } else if (step === 2) {
     traceStart(abcDef(ch));
     sayQ([['¡Tu turno! Pon el dedo en el puntico verde y sigue la estrellita.', 'es']]);
   } else {
-    sayQ([['¡Ahora tú solito!', 'es'], [`Write ${abcName(ch)}!`, 'en']]);
+    sayQ([['¡Ahora tú solito!', 'es'], abcL(ch)]);
+    $('#abcOk').hidden = true; // en Solo la app revisa sola cuando termina
   }
 }
 $('#abcSteps').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b && !PAD.busy) { sfx.tick(); abcLearnStep(+b.dataset.step); } });
@@ -2333,6 +2367,7 @@ $('#abcShow').addEventListener('click', async () => {
   if (!await padAnimate(abcDef(ch), true)) return;
   PAD.guide = saved; padDraw();
 });
+$('#abcSide').addEventListener('click', () => $('#abcSay').click());
 $('#abcSay').addEventListener('click', () => { sfx.tick(); ABCW.mode === 'learn' ? abcSayLetter() : abcAsk(); });
 $('#abcPrev').addEventListener('click', () => { if (PAD.busy) PAD.busy = false; sfx.flip(); ABCW.i = (ABCW.i - 1 + ABCW.list.length) % ABCW.list.length; abcLearnStep(1); });
 $('#abcFwd').addEventListener('click', () => { if (PAD.busy) PAD.busy = false; sfx.flip(); ABCW.i = (ABCW.i + 1) % ABCW.list.length; abcLearnStep(1); });
@@ -2372,12 +2407,12 @@ async function abcCheckLearn() {
     if (r.ok) {
       sfx.win(); confetti(50);
       abcFeedback(`<div class="fbStars">${'⭐'.repeat(r.stars)}</div><div>¡Excelente! <b>${ch}</b></div>`, true);
-      sayQ([[`${praise()} ${abcCaseLabel(ch)}!`, 'en'], ['¡La escribiste solito!', 'es']]);
+      sayQ([[praise(), 'en'], abcL(ch)]);
       $('#abcNext').hidden = false; $('#abcOk').hidden = true; $('#abcClear').hidden = true;
     } else {
       sfx.bad();
       abcFeedback(`<div class="fbStars">🤔</div><div>¡Casi!${abcLooksText(r.looks)}</div>`, false);
-      sayQ(r.looks ? [['¡Casi! Parece una', 'es'], [abcName(r.looks), 'en'], ['Mira cómo es.', 'es']] : [['¡Casi! Mira cómo es.', 'es']]);
+      sayQ([['¡Casi! Mira cómo es la', 'es'], abcL(ch)]);
       await waitSpeech(); if (g !== gen) return;
       await sleep(400); if (g !== gen) return;
       abcHideFb();
@@ -2399,15 +2434,11 @@ function abcStartTest() {
   $('#abcSteps').innerHTML = '';
   requestAnimationFrame(abcTestNext);
 }
-function abcAsk() {
-  const ch = ABCW.list[ABCW.i];
-  const what = S.abcCase === 'lower' ? `the lowercase letter ${abcName(ch)}` : S.abcCase === 'upper' ? `the capital letter ${abcName(ch)}` : `the letter ${abcName(ch)}`;
-  sayQ([[`Write ${what}.`, 'en']], .85);
-}
+function abcAsk() { abcSpeakLetter(ABCW.list[ABCW.i]); }
 function abcTestNext() {
   gen++; PAD.busy = false;
   if (ABCW.i >= ABCW.list.length) { abcTestEnd(); return; }
-  ABCW.locked = false; ABCW.answered = false;
+  ABCW.locked = false; ABCW.answered = false; ABCW.reminded = false; $('#abcOk').classList.remove('pulse');
   PAD.lower = S.abcCase === 'lower'; PAD.guide = null; PAD.overlay = null;
   abcHideFb(); padSize(); padClear();
   $('#abcTitle').textContent = `📝 Test`;
@@ -2427,11 +2458,11 @@ async function abcCheckTest() {
   if (r.ok) {
     sfx.good();
     abcFeedback(`<div class="fbStars">${'⭐'.repeat(r.stars)}</div><div>¡Muy bien! <b>${shown}</b></div>`, true);
-    sayQ([[`${praise()} ${abcName(ch)}!`, 'en']]);
+    sayQ([[praise(), 'en'], abcL(ch)]);
   } else {
     sfx.bad();
     abcFeedback(`<div class="fbStars">❌</div><div>${r.looks ? `Parece una <b>${r.looks}</b>. ` : ''}Así es la <b>${shown}</b>:</div>`, false);
-    sayQ([['Oops!', 'en'], ['Así se escribe la', 'es'], [abcName(ch), 'en']]);
+    sayQ([['Así es la', 'es'], abcL(ch)]);
     PAD.overlay = abcDef(ch); padDraw();
   }
   $('#abcOk').hidden = true; $('#abcClear').hidden = true; $('#abcNext').hidden = false;

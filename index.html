@@ -159,6 +159,67 @@ button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulatio
 }
 #banner.show{transform:translate(-50%,-50%) scale(1)}
 
+/* ABC: escribir letras */
+.abcGrid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:960px}
+.abcChip{width:78px;height:86px;border:none;border-radius:20px;background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);padding:0}
+.abcChip b{font-size:40px;line-height:1}
+.abcChip span{font-size:12px;min-height:15px}
+.abcChip.weak{background:#fff0f6;box-shadow:0 0 0 4px #f06595,0 5px 0 rgba(0,0,0,.12)}
+.abcChip:active,.abtn:active,.abcStep:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.opt .abcEm{font-weight:900;font-size:40px;color:#7b61ff}
+.abcMain{flex:1;display:flex;gap:16px;min-height:0;padding:6px 0}
+.abcSidePane{width:clamp(180px,24vw,280px);display:flex;flex-direction:column;gap:10px;flex-shrink:0;min-height:0}
+.abcSide{flex:1;background:rgba(255,255,255,.75);border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;min-height:0;overflow:hidden}
+.abcBig{font-size:min(22vh,16vw,150px);font-weight:900;color:#e64980;line-height:1}
+.abcPic{font-size:min(14vh,10vw,96px);line-height:1.15}
+.abcWord{font-size:clamp(22px,3vw,34px);font-weight:900;color:#1c7ed6;text-align:center}
+.abcWord u{text-decoration:none;color:#e64980}
+.abcHint{font-size:18px;font-weight:800;opacity:.8}
+.abcSide .ear{font-size:min(20vh,14vw,130px)}
+.abcSteps{display:flex;flex-direction:column;gap:8px}
+.abcStep{border:none;border-radius:18px;background:#fff;font-size:20px;font-weight:900;padding:10px 12px;box-shadow:0 4px 0 rgba(0,0,0,.12);color:var(--ink);white-space:nowrap}
+.abcStep.done{background:#d3f9d8}
+.abcStep.on{background:#7b61ff;color:#fff}
+.abcPadWrap{flex:1;position:relative;border-radius:32px;overflow:hidden;box-shadow:0 8px 0 rgba(0,0,0,.14);background:#fffdf6;min-width:0;min-height:0;touch-action:none}
+#abcCv{display:block;touch-action:none;position:absolute;left:0;top:0}
+.abcFb{position:absolute;left:50%;bottom:12px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#fff;border-radius:26px;padding:6px 22px 10px;font-size:clamp(20px,3vw,30px);font-weight:900;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .3s,opacity .3s;max-width:90%}
+.abcFb.show{opacity:1;transform:translate(-50%,0)}
+.abcFb.ok{border:5px solid #40c057}
+.abcFb.no{border:5px solid #ff922b}
+.abcFb .fbStars{font-size:clamp(30px,5vw,48px);line-height:1.15}
+.abcCtl{display:flex;gap:12px;justify-content:center;align-items:center;flex-shrink:0;padding-top:8px;flex-wrap:wrap}
+.abtn{border:none;border-radius:24px;background:#fff;min-width:96px;height:84px;font-size:36px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 0 rgba(0,0,0,.15);color:var(--ink);padding:0 12px;line-height:1}
+.abtn small{font-size:15px;margin-top:5px}
+.abtn.ok{background:#40c057;color:#fff;box-shadow:0 6px 0 #2b8a3e;min-width:150px}
+.abtn.go{background:#7b61ff;color:#fff;box-shadow:0 6px 0 #5940d6;min-width:150px}
+.abcCtl .arrow{width:72px;height:72px;font-size:34px}
+#abcw[data-mode=test] .learnOnly{display:none}
+@media (orientation:portrait){
+  .abcMain{flex-direction:column}
+  .abcSidePane{width:auto;flex-direction:row;height:clamp(110px,17vh,180px)}
+  .abcSide{flex-direction:row;gap:16px}
+  .abcSide .abcBig{font-size:min(13vh,22vw,120px)}
+  .abcSide .abcPic,.abcSide .ear{font-size:min(9vh,14vw,80px)}
+  .abcSteps{justify-content:center}
+}
+@media (max-width:640px){
+  .abtn{min-width:54px;height:64px;font-size:24px;padding:0 4px;border-radius:16px}
+  .abtn small{font-size:11px}
+  .abtn.ok,.abtn.go{min-width:80px}
+  .abcCtl{gap:6px}
+  .abcCtl .arrow{display:none}
+  .abcFb{min-width:min(280px,86%)}
+  .abcStep{font-size:15px;padding:8px}
+  .abcChip{width:62px;height:72px}
+  .abcChip b{font-size:32px}
+}
+.abcResWin{max-height:92vh;overflow-y:auto;max-width:min(94vw,900px)}
+.abcResGrid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}
+.abcRes{width:96px;border-radius:18px;padding:6px;background:#f8f9fa;border:4px solid #40c057}
+.abcRes.no{border-color:#fa5252;background:#fff5f5}
+.abcRes .th svg{width:78px;height:78px;display:block;margin:auto}
+.abcRes .lb{font-size:20px;font-weight:900}
+
 /* overlays */
 .overlay{position:fixed;inset:0;background:rgba(40,20,80,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
 .overlay.show{display:flex}
@@ -361,8 +422,9 @@ button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulatio
   </div>
   <div class="scroll">
     <div class="tiles">
-      <button class="tile half" data-start="learn" style="background:linear-gradient(135deg,#339af0,#1864ab)"><span class="em">📖</span><span>Learn<br><small>Aprende palabras</small></span></button>
-      <button class="tile half" data-start="en_memory" style="background:linear-gradient(135deg,#ff6b6b,#f06595)"><span class="em">🃏</span><span>Memory<br><small>Memoria en inglés</small></span></button>
+      <button class="tile third" data-start="abc" style="background:linear-gradient(135deg,#ff922b,#e8590c)"><span class="em">✍️</span>ABC Write<small>Escribir letras</small></button>
+      <button class="tile third" data-start="learn" style="background:linear-gradient(135deg,#339af0,#1864ab)"><span class="em">📖</span>Learn<small>Aprende palabras</small></button>
+      <button class="tile third" data-start="en_memory" style="background:linear-gradient(135deg,#ff6b6b,#f06595)"><span class="em">🃏</span>Memory<small>Memoria en inglés</small></button>
       <button class="tile third" data-start="en_words" style="background:linear-gradient(135deg,#9775fa,#6741d9)"><span class="em">👂</span>Words<small>¿Dónde está?</small></button>
       <button class="tile third" data-start="en_colors" style="background:linear-gradient(135deg,#ffa94d,#f76707)"><span class="em">🌈</span>Colors<small>Colores</small></button>
       <button class="tile third" data-start="en_numbers" style="background:linear-gradient(135deg,#38d9a9,#0ca678)"><span class="em">🔢</span>Numbers<small>Contar</small></button>
@@ -387,6 +449,56 @@ button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulatio
     <button class="arrow" id="lNext" aria-label="Siguiente">▶</button>
   </div>
   <div class="dots" id="lDots"></div>
+</section>
+
+<!-- ABC: ESCRIBIR LETRAS -->
+<section class="screen" id="abc">
+  <div class="bar">
+    <button class="iconbtn" data-go="english" aria-label="Volver">⬅️</button>
+    <div class="title">✍️ ABC Write</div>
+    <button class="iconbtn snd" aria-label="Sonido">🔊</button>
+  </div>
+  <div class="scroll">
+    <div class="wrap">
+      <div class="tiles" style="padding-bottom:4px">
+        <button class="tile half" id="abcLearnBtn" style="background:linear-gradient(135deg,#339af0,#1864ab)"><span class="em">📖</span><span>Learn<br><small>Mira y repasa</small></span></button>
+        <button class="tile half" id="abcTestBtn" style="background:linear-gradient(135deg,#ff922b,#e8590c)"><span class="em">📝</span><span>Test<br><small>Escucha y escribe</small></span></button>
+      </div>
+      <h2>¿Qué letras?</h2>
+      <div class="opts" id="abcCase"></div>
+      <h2>¿Cuántas en el test?</h2>
+      <div class="opts" id="abcCount"></div>
+      <h2>Toca una letra para aprenderla</h2>
+      <div class="abcGrid" id="abcGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABC: HOJA PARA ESCRIBIR -->
+<section class="screen" id="abcw">
+  <div class="bar">
+    <button class="iconbtn" id="abcBack" aria-label="Volver">⬅️</button>
+    <div class="title" id="abcTitle"></div>
+    <div class="stars" id="abcScore"></div>
+    <button class="iconbtn snd" aria-label="Sonido">🔊</button>
+  </div>
+  <div class="abcMain">
+    <div class="abcSidePane">
+      <div class="abcSide" id="abcSide"></div>
+      <div class="abcSteps learnOnly" id="abcSteps"></div>
+    </div>
+    <div class="abcPadWrap" id="abcPadWrap"><canvas id="abcCv"></canvas><div class="abcFb" id="abcFb"></div></div>
+  </div>
+  <div class="abcCtl">
+    <button class="arrow learnOnly" id="abcPrev" aria-label="Anterior">◀</button>
+    <button class="abtn" id="abcSay">🔊<small>Repetir</small></button>
+    <button class="abtn learnOnly" id="abcShow">👀<small>Ver cómo</small></button>
+    <button class="abtn" id="abcClear">🧽<small>Borrar</small></button>
+    <button class="abtn go" id="abcGo">✏️<small>¡Yo!</small></button>
+    <button class="abtn ok" id="abcOk">✔️<small>Listo</small></button>
+    <button class="abtn ok" id="abcNext" hidden>▶<small>Siguiente</small></button>
+    <button class="arrow learnOnly" id="abcFwd" aria-label="Siguiente">▶</button>
+  </div>
 </section>
 
 <!-- CONFIGURAR MEMORIA -->
@@ -457,13 +569,28 @@ button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulatio
   </div>
 </div>
 
+<!-- ABC: RESULTADO DEL TEST -->
+<div class="overlay" id="abcResBox">
+  <div class="win abcResWin">
+    <h1 id="abcResT"></h1>
+    <div class="scoreline"><span class="sc" style="--c:#7b61ff" id="abcResScore"></span></div>
+    <div class="abcResGrid" id="abcResGrid"></div>
+    <div class="row">
+      <button class="bigbtn" id="abcRetry">🎯 Las que fallé</button>
+      <button class="bigbtn" id="abcAgain">🔁</button>
+      <button class="bigbtn alt" id="abcResLearn">📖</button>
+      <button class="bigbtn alt" id="abcResHub">✍️</button>
+    </div>
+  </div>
+</div>
+
 <!-- CONFIRMAR SALIR -->
 <div class="overlay" id="confirmBox">
   <div class="win">
     <div class="wem">🏠</div>
     <h2>¿Salir del juego?</h2>
     <div class="row">
-      <button class="bigbtn" data-go="menu">✔️ Sí</button>
+      <button class="bigbtn" data-go="menu" id="confirmYes">✔️ Sí</button>
       <button class="bigbtn gray" id="stayBtn">✖️ No</button>
     </div>
   </div>
@@ -493,9 +620,13 @@ const S = {
   pairs: saved.pairs || 6,
   robotLvl: saved.robotLvl ?? 1,
   simonBest: saved.simonBest || 0,
+  abcCase: saved.abcCase || 'upper',
+  abcN: saved.abcN || 10,
+  abcWeakOnly: !!saved.abcWeakOnly,
+  abcStats: saved.abcStats && typeof saved.abcStats === 'object' ? saved.abcStats : {},
 };
 function persist() {
-  try { localStorage.setItem(KEY, JSON.stringify({ sound: S.sound, players: S.players, theme: S.theme, pairs: S.pairs, robotLvl: S.robotLvl, simonBest: S.simonBest })); } catch (e) {}
+  try { localStorage.setItem(KEY, JSON.stringify({ sound: S.sound, players: S.players, theme: S.theme, pairs: S.pairs, robotLvl: S.robotLvl, simonBest: S.simonBest, abcCase: S.abcCase, abcN: S.abcN, abcWeakOnly: S.abcWeakOnly, abcStats: S.abcStats })); } catch (e) {}
 }
 
 /* ---------- sonido ---------- */
@@ -643,6 +774,7 @@ function show(id) {
   $$('.overlay').forEach(o => o.classList.remove('show'));
   $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   if (id === 'setup') renderSetup();
+  if (id === 'abc') renderAbcHub();
 }
 document.addEventListener('click', e => {
   const go = e.target.closest('[data-go]');
@@ -663,6 +795,7 @@ document.addEventListener('click', e => {
     else if (k === 'simon') startSimon();
     else if (k === 'laberinto') startMaze();
     else if (k === 'learn') startLearn();
+    else if (k === 'abc') startAbc();
     else startQuiz(k);
   }
 });
@@ -943,6 +1076,7 @@ $('#againBtn').addEventListener('click', () => { sfx.tick(); M.starter++; startM
 $('#memoHome').addEventListener('click', () => {
   sfx.tick();
   if (M.over || M.found === 0) { show('menu'); return; }
+  $('#confirmYes').dataset.go = 'menu';
   $('#confirmBox').classList.add('show');
 });
 $('#stayBtn').addEventListener('click', () => { sfx.tick(); $('#confirmBox').classList.remove('show'); });
@@ -1620,6 +1754,616 @@ function spawnBalloon() {
 
 /* ---------- inicio ---------- */
 updSound();
+/* =========================================================
+   ABC: trazos de cada letra + reconocedor $P (sin internet)
+   ========================================================= */
+// Coordenadas: x 0..100, y 0 (arriba) .. 100 (línea base). Minúsculas: x-height 40..100, cola hasta 140.
+// Cada letra = lista de trazos en el orden y sentido en que se enseñan.
+const ABC_L = (x1, y1, x2, y2) => ({ t: 'l', p: [x1, y1, x2, y2] });
+const ABC_A = (cx, cy, rx, ry, a0, a1) => ({ t: 'a', p: [cx, cy, rx, ry, a0, a1] });
+const ABC_DOT = (x, y) => ({ t: 'd', p: [x, y] });
+const ABC_UPPER = {
+  A: [[ABC_L(50, 0, 12, 100)], [ABC_L(50, 0, 88, 100)], [ABC_L(27, 62, 73, 62)]],
+  B: [[ABC_L(18, 0, 18, 100)], [ABC_L(18, 0, 55, 0), ABC_A(55, 25, 25, 25, -90, 90), ABC_L(55, 50, 18, 50), ABC_L(18, 50, 60, 50), ABC_A(60, 75, 27, 25, -90, 90), ABC_L(60, 100, 18, 100)]],
+  C: [[ABC_A(55, 50, 42, 50, -40, -320)]],
+  D: [[ABC_L(18, 0, 18, 100)], [ABC_L(18, 0, 45, 0), ABC_A(45, 50, 40, 50, -90, 90), ABC_L(45, 100, 18, 100)]],
+  E: [[ABC_L(20, 0, 20, 100)], [ABC_L(20, 0, 80, 0)], [ABC_L(20, 50, 70, 50)], [ABC_L(20, 100, 80, 100)]],
+  F: [[ABC_L(20, 0, 20, 100)], [ABC_L(20, 0, 80, 0)], [ABC_L(20, 50, 70, 50)]],
+  G: [[ABC_A(55, 50, 42, 50, -40, -360), ABC_L(97, 50, 60, 50)]],
+  H: [[ABC_L(15, 0, 15, 100)], [ABC_L(85, 0, 85, 100)], [ABC_L(15, 50, 85, 50)]],
+  I: [[ABC_L(50, 0, 50, 100)], [ABC_L(25, 0, 75, 0)], [ABC_L(25, 100, 75, 100)]],
+  J: [[ABC_L(70, 0, 70, 70), ABC_A(45, 70, 25, 30, 0, 180)]],
+  K: [[ABC_L(18, 0, 18, 100)], [ABC_L(82, 0, 18, 55)], [ABC_L(36, 40, 85, 100)]],
+  L: [[ABC_L(20, 0, 20, 100), ABC_L(20, 100, 78, 100)]],
+  M: [[ABC_L(10, 100, 10, 0)], [ABC_L(10, 0, 50, 62), ABC_L(50, 62, 90, 0), ABC_L(90, 0, 90, 100)]],
+  N: [[ABC_L(15, 100, 15, 0)], [ABC_L(15, 0, 85, 100), ABC_L(85, 100, 85, 0)]],
+  O: [[ABC_A(50, 50, 42, 50, -90, -450)]],
+  P: [[ABC_L(18, 0, 18, 100)], [ABC_L(18, 0, 52, 0), ABC_A(52, 26, 30, 26, -90, 90), ABC_L(52, 52, 18, 52)]],
+  Q: [[ABC_A(50, 50, 42, 50, -90, -450)], [ABC_L(56, 70, 92, 104)]],
+  R: [[ABC_L(18, 0, 18, 100)], [ABC_L(18, 0, 52, 0), ABC_A(52, 26, 30, 26, -90, 90), ABC_L(52, 52, 18, 52)], [ABC_L(45, 52, 85, 100)]],
+  S: [[ABC_A(50, 25, 34, 25, -20, -270), ABC_A(50, 75, 34, 25, -90, 160)]],
+  T: [[ABC_L(10, 0, 90, 0)], [ABC_L(50, 0, 50, 100)]],
+  U: [[ABC_L(15, 0, 15, 62), ABC_A(50, 62, 35, 38, 180, 0), ABC_L(85, 62, 85, 0)]],
+  V: [[ABC_L(10, 0, 50, 100), ABC_L(50, 100, 90, 0)]],
+  W: [[ABC_L(4, 0, 26, 100), ABC_L(26, 100, 50, 30), ABC_L(50, 30, 74, 100), ABC_L(74, 100, 96, 0)]],
+  X: [[ABC_L(15, 0, 85, 100)], [ABC_L(85, 0, 15, 100)]],
+  Y: [[ABC_L(15, 0, 50, 50)], [ABC_L(85, 0, 50, 50), ABC_L(50, 50, 50, 100)]],
+  Z: [[ABC_L(15, 0, 85, 0), ABC_L(85, 0, 15, 100), ABC_L(15, 100, 85, 100)]],
+};
+const ABC_LOWER = {
+  a: [[ABC_A(50, 70, 30, 30, -20, -370)], [ABC_L(80, 40, 80, 100)]],
+  b: [[ABC_L(20, 0, 20, 100)], [ABC_A(50, 70, 30, 30, 180, 540)]],
+  c: [[ABC_A(52, 70, 30, 30, -40, -320)]],
+  d: [[ABC_A(50, 70, 30, 30, -20, -370)], [ABC_L(80, 0, 80, 100)]],
+  e: [[ABC_L(22, 70, 80, 70), ABC_A(51, 70, 29, 30, 0, -320)]],
+  f: [[ABC_A(66, 20, 20, 20, -20, -180), ABC_L(46, 20, 46, 100)], [ABC_L(26, 45, 72, 45)]],
+  g: [[ABC_A(50, 70, 30, 30, -20, -370)], [ABC_L(80, 40, 80, 120), ABC_A(55, 120, 25, 20, 0, 160)]],
+  h: [[ABC_L(20, 0, 20, 100)], [ABC_A(50, 70, 30, 28, 180, 360), ABC_L(80, 70, 80, 100)]],
+  i: [[ABC_L(50, 40, 50, 100)], [ABC_DOT(50, 14)]],
+  j: [[ABC_L(56, 40, 56, 122), ABC_A(36, 122, 20, 16, 0, 170)], [ABC_DOT(56, 14)]],
+  k: [[ABC_L(20, 0, 20, 100)], [ABC_L(72, 40, 20, 72), ABC_L(20, 72, 76, 100)]],
+  l: [[ABC_L(50, 0, 50, 100)]],
+  m: [[ABC_L(10, 40, 10, 100)], [ABC_A(30, 66, 20, 24, 180, 360), ABC_L(50, 66, 50, 100)], [ABC_A(70, 66, 20, 24, 180, 360), ABC_L(90, 66, 90, 100)]],
+  n: [[ABC_L(20, 40, 20, 100)], [ABC_A(50, 68, 30, 26, 180, 360), ABC_L(80, 68, 80, 100)]],
+  o: [[ABC_A(50, 70, 30, 30, -90, -450)]],
+  p: [[ABC_L(20, 40, 20, 140)], [ABC_A(50, 70, 30, 30, 180, 540)]],
+  q: [[ABC_A(50, 70, 30, 30, -20, -370)], [ABC_L(80, 40, 80, 140)]],
+  r: [[ABC_L(25, 40, 25, 100)], [ABC_A(52, 64, 27, 22, 180, 315)]],
+  s: [[ABC_A(50, 55, 24, 15, -20, -270), ABC_A(50, 85, 24, 15, -90, 160)]],
+  t: [[ABC_L(46, 8, 46, 100)], [ABC_L(24, 40, 70, 40)]],
+  u: [[ABC_L(20, 40, 20, 78), ABC_A(50, 78, 30, 22, 180, 0), ABC_L(80, 78, 80, 40)], [ABC_L(80, 40, 80, 100)]],
+  v: [[ABC_L(15, 40, 50, 100), ABC_L(50, 100, 85, 40)]],
+  w: [[ABC_L(5, 40, 25, 100), ABC_L(25, 100, 50, 56), ABC_L(50, 56, 75, 100), ABC_L(75, 100, 95, 40)]],
+  x: [[ABC_L(20, 40, 80, 100)], [ABC_L(80, 40, 20, 100)]],
+  y: [[ABC_L(15, 40, 50, 92)], [ABC_L(85, 40, 32, 140)]],
+  z: [[ABC_L(20, 40, 80, 40), ABC_L(80, 40, 20, 100), ABC_L(20, 100, 80, 100)]],
+};
+// Otras formas válidas de escribir algunas letras (solo para reconocer)
+const ABC_VARIANTS = {
+  I: [[[ABC_L(50, 0, 50, 100)]]],
+  J: [[[ABC_L(35, 0, 95, 0)], [ABC_L(70, 0, 70, 70), ABC_A(45, 70, 25, 30, 0, 180)]]],
+  K: [[[ABC_L(18, 0, 18, 100)], [ABC_L(82, 0, 18, 52), ABC_L(18, 52, 85, 100)]]],
+  M: [[[ABC_L(10, 100, 18, 0), ABC_L(18, 0, 50, 70), ABC_L(50, 70, 82, 0), ABC_L(82, 0, 90, 100)]]],
+  W: [[[ABC_L(4, 0, 26, 100), ABC_L(26, 100, 50, 0), ABC_L(50, 0, 74, 100), ABC_L(74, 100, 96, 0)]]],
+  Y: [[[ABC_L(15, 0, 50, 50), ABC_L(50, 50, 85, 0)], [ABC_L(50, 50, 50, 100)]]],
+  G: [[[ABC_A(55, 50, 42, 50, -40, -360)], [ABC_L(97, 50, 97, 100)], [ABC_L(97, 55, 62, 55)]]],
+  a: [[[ABC_A(50, 70, 30, 30, -20, -370), ABC_L(80, 40, 80, 100)]], [[ABC_A(50, 30, 25, 18, -160, 0), ABC_L(75, 30, 75, 100)], [ABC_A(50, 78, 25, 22, -90, -450)]]],
+  d: [[[ABC_A(50, 70, 30, 30, -20, -370), ABC_L(80, 0, 80, 100)]]],
+  g: [[[ABC_A(50, 70, 30, 30, -20, -370), ABC_L(80, 40, 80, 120), ABC_A(55, 120, 25, 20, 0, 160)]]],
+  q: [[[ABC_A(50, 70, 30, 30, -20, -370), ABC_L(80, 40, 80, 140)]]],
+  b: [[[ABC_L(20, 0, 20, 100), ABC_A(50, 70, 30, 30, 180, 540)]]],
+  p: [[[ABC_L(20, 40, 20, 140), ABC_A(50, 70, 30, 30, 180, 540)]]],
+  h: [[[ABC_L(20, 0, 20, 100), ABC_A(50, 70, 30, 28, 180, 360), ABC_L(80, 70, 80, 100)]]],
+  n: [[[ABC_L(20, 40, 20, 100), ABC_A(50, 68, 30, 26, 180, 360), ABC_L(80, 68, 80, 100)]]],
+  m: [[[ABC_L(10, 40, 10, 100), ABC_A(30, 66, 20, 24, 180, 360), ABC_L(50, 66, 50, 100), ABC_A(70, 66, 20, 24, 180, 360), ABC_L(90, 66, 90, 100)]]],
+  r: [[[ABC_L(25, 40, 25, 100), ABC_A(52, 64, 27, 22, 180, 315)]]],
+  t: [[[ABC_L(46, 8, 46, 88), ABC_A(60, 88, 14, 12, 180, 60)], [ABC_L(24, 40, 70, 40)]]],
+  u: [[[ABC_L(20, 40, 20, 78), ABC_A(50, 78, 30, 22, 180, 0), ABC_L(80, 78, 80, 40)]]],
+  y: [[[ABC_L(20, 40, 20, 78), ABC_A(50, 78, 30, 22, 180, 0)], [ABC_L(80, 40, 80, 120), ABC_A(55, 120, 25, 20, 0, 160)]]],
+  j: [[[ABC_L(56, 40, 56, 122), ABC_A(36, 122, 20, 16, 0, 170)]]],
+};
+
+// Convierte un trazo (lista de partes) en puntos
+function abcStrokePts(parts, step = 2) {
+  const out = [];
+  for (const { t, p } of parts) {
+    if (t === 'l') {
+      const [x1, y1, x2, y2] = p, n = Math.max(2, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / step));
+      for (let i = 0; i <= n; i++) out.push({ x: x1 + (x2 - x1) * i / n, y: y1 + (y2 - y1) * i / n });
+    } else if (t === 'a') {
+      const [cx, cy, rx, ry, a0, a1] = p, n = Math.max(4, Math.ceil(Math.abs(a1 - a0) * Math.PI / 180 * Math.max(rx, ry) / step));
+      for (let i = 0; i <= n; i++) { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; out.push({ x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a) }); }
+    } else {
+      const [x, y] = p;
+      for (let i = 0; i <= 8; i++) { const a = i / 8 * Math.PI * 2; out.push({ x: x + 3 * Math.cos(a), y: y + 3 * Math.sin(a) }); }
+    }
+  }
+  return out;
+}
+const abcLetterStrokes = def => def.map(s => abcStrokePts(s));
+
+/* ---------- reconocedor $P (Vatavu, Anthony y Wobbrock) ---------- */
+const PDOLLAR_N = 40;
+function pdNormalize(strokes) {
+  // strokes: [[{x,y}...], ...] -> nube de N puntos {x,y,id}, escala uniforme y centrada
+  let pts = [];
+  strokes.forEach((s, id) => s.forEach(p => pts.push({ x: p.x, y: p.y, id })));
+  pts = pdResample(pts, PDOLLAR_N);
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const p of pts) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); }
+  const size = Math.max(maxX - minX, maxY - minY) || 1;
+  pts = pts.map(p => ({ x: (p.x - minX) / size, y: (p.y - minY) / size, id: p.id }));
+  let cx = 0, cy = 0;
+  for (const p of pts) { cx += p.x; cy += p.y; }
+  cx /= pts.length; cy /= pts.length;
+  return pts.map(p => ({ x: p.x - cx, y: p.y - cy, id: p.id }));
+}
+function pdResample(points, n) {
+  let len = 0;
+  for (let i = 1; i < points.length; i++) if (points[i].id === points[i - 1].id) len += Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
+  const I = len / (n - 1);
+  if (!I) { const out = []; for (let i = 0; i < n; i++) out.push({ ...points[0] }); return out; }
+  let D = 0;
+  const src = points.map(p => ({ ...p }));
+  const out = [{ ...src[0] }];
+  for (let i = 1; i < src.length; i++) {
+    if (src[i].id !== src[i - 1].id) continue;
+    const d = Math.hypot(src[i].x - src[i - 1].x, src[i].y - src[i - 1].y);
+    if (D + d >= I) {
+      const t = (I - D) / d;
+      const q = { x: src[i - 1].x + t * (src[i].x - src[i - 1].x), y: src[i - 1].y + t * (src[i].y - src[i - 1].y), id: src[i].id };
+      out.push(q); src.splice(i, 0, q); D = 0;
+    } else D += d;
+  }
+  while (out.length < n) out.push({ ...src[src.length - 1] });
+  return out.slice(0, n);
+}
+function pdCloudDistance(a, b, start) {
+  const n = a.length, matched = new Array(n).fill(false);
+  let sum = 0, i = start;
+  do {
+    let min = Infinity, index = -1;
+    for (let j = 0; j < n; j++) if (!matched[j]) {
+      const d = (a[i].x - b[j].x) ** 2 + (a[i].y - b[j].y) ** 2;
+      if (d < min) { min = d; index = j; }
+    }
+    matched[index] = true;
+    const weight = 1 - ((i - start + n) % n) / n;
+    sum += weight * Math.sqrt(min);
+    i = (i + 1) % n;
+  } while (i !== start);
+  return sum;
+}
+function pdGreedy(a, b) {
+  const n = a.length, step = Math.floor(Math.pow(n, 0.5));
+  let min = Infinity;
+  for (let i = 0; i < n; i += step) min = Math.min(min, pdCloudDistance(a, b, i), pdCloudDistance(b, a, i));
+  return min;
+}
+
+// Modelos: para cada letra, la forma principal + variantes + versiones más anchas/angostas e inclinadas
+let ABC_TEMPLATES = null;
+function abcTransform(strokes, sx, rot, shear) {
+  const c = Math.cos(rot), s = Math.sin(rot);
+  return strokes.map(st => st.map(p => { const x = (p.x - 50) * sx + shear * (p.y - 50), y = p.y - 50; return { x: x * c - y * s, y: x * s + y * c }; }));
+}
+function abcTemplates() {
+  if (ABC_TEMPLATES) return ABC_TEMPLATES;
+  ABC_TEMPLATES = [];
+  const add = (label, def) => {
+    const base = abcLetterStrokes(def);
+    for (const [sx, rot, shear] of [[1, 0, 0], [0.72, 0, 0], [1.35, 0, 0], [1, 0.14, 0], [1, -0.14, 0], [1, 0, 0.22]])
+      ABC_TEMPLATES.push({ label, pts: pdNormalize(abcTransform(base, sx, rot, shear)) });
+  };
+  for (const [k, def] of Object.entries({ ...ABC_UPPER, ...ABC_LOWER })) add(k, def);
+  for (const [k, list] of Object.entries(ABC_VARIANTS)) list.forEach(def => add(k, def));
+  return ABC_TEMPLATES;
+}
+// Devuelve [{label, d}] ordenado de mejor a peor, con la mejor distancia por letra
+function abcRecognize(strokes, labels) {
+  const pts = pdNormalize(strokes.filter(s => s.length));
+  const best = {};
+  for (const t of abcTemplates()) {
+    if (labels && !labels.includes(t.label)) continue;
+    const d = pdGreedy(pts, t.pts);
+    if (!(t.label in best) || d < best[t.label]) best[t.label] = d;
+  }
+  return Object.entries(best).map(([label, d]) => ({ label, d })).sort((a, b) => a.d - b.d);
+}
+
+/* ---------- ABC: pantallas para aprender y practicar el examen ---------- */
+// Nombres de las letras escritos para que la voz en inglés los pronuncie bien
+const ABC_SAY = { A: 'ay', B: 'bee', C: 'see', D: 'dee', E: 'ee', F: 'eff', G: 'gee', H: 'aitch', I: 'eye', J: 'jay', K: 'kay', L: 'el', M: 'em', N: 'en', O: 'oh', P: 'pee', Q: 'cue', R: 'are', S: 'ess', T: 'tee', U: 'you', V: 'vee', W: 'double you', X: 'ex', Y: 'why', Z: 'zee' };
+const ABC_WORD = { A: ['🍎', 'apple'], B: ['⚽', 'ball'], C: ['🐱', 'cat'], D: ['🐶', 'dog'], E: ['🥚', 'egg'], F: ['🐟', 'fish'], G: ['🍇', 'grapes'], H: ['🎩', 'hat'], I: ['🍦', 'ice cream'], J: ['🧃', 'juice'], K: ['🪁', 'kite'], L: ['🦁', 'lion'], M: ['🌙', 'moon'], N: ['👃', 'nose'], O: ['🐙', 'octopus'], P: ['🐷', 'pig'], Q: ['👸', 'queen'], R: ['🐰', 'rabbit'], S: ['☀️', 'sun'], T: ['🐢', 'turtle'], U: ['☂️', 'umbrella'], V: ['🚐', 'van'], W: ['🐋', 'whale'], X: ['🩻', 'x-ray'], Y: ['🪀', 'yo-yo'], Z: ['🦓', 'zebra'] };
+const ABC_KEYS = Object.keys(ABC_SAY);
+const ABC_OK_TOL = 1.08, ABC_MAX_D = 1.55; // calibrado con letras simuladas de niño
+const abcDef = ch => ABC_UPPER[ch] || ABC_LOWER[ch];
+const abcName = ch => ABC_SAY[ch.toUpperCase()];
+const abcIsLower = ch => ch !== ch.toUpperCase();
+const abcCaseLabel = ch => (abcIsLower(ch) ? 'lowercase ' : '') + abcName(ch);
+
+function abcLabels(mode) {
+  return mode === 'upper' ? Object.keys(ABC_UPPER) : mode === 'lower' ? Object.keys(ABC_LOWER) : [...Object.keys(ABC_UPPER), ...Object.keys(ABC_LOWER)];
+}
+// Califica lo que escribió: ok, estrellas y a qué letra se parece
+function abcEval(strokes, target, mode) {
+  const r = abcRecognize(strokes, abcLabels(mode));
+  const targets = mode === 'both' ? [target.toUpperCase(), target.toLowerCase()] : [target];
+  const tg = r.find(x => targets.includes(x.label)), best = r[0];
+  const ok = tg.d <= best.d * ABC_OK_TOL && tg.d < ABC_MAX_D;
+  return { ok, stars: !ok ? 0 : tg.d < 0.8 ? 3 : tg.d < 1.15 ? 2 : 1, looks: best.d < ABC_MAX_D ? best.label : null, d: tg.d };
+}
+
+/* ---------- la hoja para escribir (canvas) ---------- */
+const PAD = { strokes: [], cur: null, pid: null, guide: null, overlay: null, anim: null, busy: false, u: 1, ox: 0, oy: 0, w: 0, h: 0, lower: false };
+// coordenadas de letra (0..100, y -20..150) <-> píxeles del canvas
+const padX = x => PAD.ox + x * PAD.u, padY = y => PAD.oy + y * PAD.u;
+function padSize() {
+  const wrap = $('#abcPadWrap'), cv = $('#abcCv');
+  const W = wrap.clientWidth, H = wrap.clientHeight;
+  if (!W || !H) return;
+  const dpr = window.devicePixelRatio || 1;
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  cv.width = W * dpr; cv.height = H * dpr;
+  cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  // si cambió el tamaño, escalar la tinta para que no se descuadre
+  if (PAD.w && (PAD.w !== W || PAD.h !== H)) {
+    const k = Math.min(W / PAD.w, H / PAD.h);
+    PAD.strokes = PAD.strokes.map(s => s.map(p => ({ x: p.x * k, y: p.y * k })));
+  }
+  PAD.w = W; PAD.h = H;
+  const span = PAD.lower ? 175 : 140; // minúsculas necesitan espacio para la colita (g, p, y)
+  PAD.u = Math.min(H / span, W / 130);
+  PAD.ox = (W - 100 * PAD.u) / 2;
+  PAD.oy = (H - span * PAD.u) / 2 + 20 * PAD.u;
+  padDraw();
+}
+function padPaper(ctx) {
+  ctx.clearRect(0, 0, PAD.w, PAD.h);
+  ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, PAD.w, PAD.h);
+  const line = (y, color, dash, wd) => { ctx.beginPath(); ctx.setLineDash(dash); ctx.strokeStyle = color; ctx.lineWidth = wd; ctx.moveTo(12, padY(y)); ctx.lineTo(PAD.w - 12, padY(y)); ctx.stroke(); };
+  line(0, '#74c0fc', [], 2);
+  line(PAD.lower ? 40 : 50, '#a5d8ff', [10, 10], 2);
+  line(100, '#e64980', [], 3);
+  if (PAD.lower) line(140, '#d0ebff', [4, 8], 2);
+  ctx.setLineDash([]);
+}
+function padStrokePath(ctx, pts) {
+  ctx.beginPath();
+  pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+  if (pts.length === 1) ctx.lineTo(pts[0].x + .1, pts[0].y);
+  ctx.stroke();
+}
+const padLetterPx = def => abcLetterStrokes(def).map(s => s.map(p => ({ x: padX(p.x), y: padY(p.y) })));
+function padGuide(ctx, def, color = '#e9ecef', numbers = true) {
+  const strokes = padLetterPx(def);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = color; ctx.lineWidth = PAD.u * 11;
+  strokes.forEach(s => padStrokePath(ctx, s));
+  if (!numbers) return;
+  strokes.forEach((s, i) => {
+    // flecha en la mitad del trazo y número en el punto de inicio
+    const m = Math.floor(s.length / 2), a = s[Math.max(0, m - 2)], b = s[Math.min(s.length - 1, m + 2)];
+    const ang = Math.atan2(b.y - a.y, b.x - a.x), r = PAD.u * 5;
+    if (s.length > 6) {
+      ctx.fillStyle = '#adb5bd'; ctx.beginPath();
+      ctx.moveTo(s[m].x + Math.cos(ang) * r, s[m].y + Math.sin(ang) * r);
+      ctx.lineTo(s[m].x + Math.cos(ang + 2.4) * r, s[m].y + Math.sin(ang + 2.4) * r);
+      ctx.lineTo(s[m].x + Math.cos(ang - 2.4) * r, s[m].y + Math.sin(ang - 2.4) * r);
+      ctx.fill();
+    }
+    // si dos trazos empiezan en el mismo punto (como la A), corre el número un poquito por el trazo
+    let st = s[0];
+    if (strokes.slice(0, i).some(o => Math.hypot(o[0].x - st.x, o[0].y - st.y) < PAD.u * 12)) st = s[Math.min(s.length - 1, 9)];
+    ctx.fillStyle = '#40c057'; ctx.beginPath(); ctx.arc(st.x, st.y, PAD.u * 6.5, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = `900 ${Math.round(PAD.u * 8)}px ui-rounded,system-ui,sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(i + 1, st.x, st.y + PAD.u * .5);
+  });
+}
+function padDraw() {
+  const ctx = $('#abcCv').getContext('2d');
+  padPaper(ctx);
+  if (PAD.guide) padGuide(ctx, PAD.guide);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#1c7ed6'; ctx.lineWidth = Math.max(6, PAD.u * 5.5);
+  PAD.strokes.forEach(s => padStrokePath(ctx, s));
+  if (PAD.overlay) { ctx.globalAlpha = .85; padGuide(ctx, PAD.overlay, '#69db7c', false); ctx.globalAlpha = 1; }
+}
+function padClear() { PAD.strokes = []; PAD.cur = null; padDraw(); }
+// Animación del trazo correcto, trazo por trazo, con el lápiz
+function padAnimate(def, keepGuide) {
+  const g = gen;
+  PAD.busy = true; PAD.strokes = []; PAD.overlay = null;
+  const strokes = padLetterPx(def);
+  const speed = PAD.u * 1.1; // píxeles por frame
+  let si = 0, pi = 0;
+  return new Promise(res => {
+    const frame = () => {
+      if (g !== gen || !PAD.busy) { PAD.busy = false; res(false); return; }
+      const ctx = $('#abcCv').getContext('2d');
+      padPaper(ctx);
+      if (keepGuide) padGuide(ctx, def);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#7048e8'; ctx.lineWidth = PAD.u * 8;
+      for (let k = 0; k < si; k++) padStrokePath(ctx, strokes[k]);
+      if (si < strokes.length) {
+        const s = strokes[si];
+        let adv = 0;
+        while (pi < s.length - 1 && adv < speed * 3) { adv += Math.hypot(s[pi + 1].x - s[pi].x, s[pi + 1].y - s[pi].y); pi++; }
+        padStrokePath(ctx, s.slice(0, pi + 1));
+        const tip = s[pi];
+        ctx.font = `${Math.round(PAD.u * 20)}px "Apple Color Emoji","Noto Color Emoji",sans-serif`;
+        ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText('✏️', tip.x - PAD.u * 3, tip.y + PAD.u * 3);
+        if (pi >= s.length - 1) { si++; pi = 0; if (si < strokes.length) tone(500 + si * 120, 0, .08, 'triangle', .08); }
+        requestAnimationFrame(frame);
+      } else {
+        PAD.busy = false; padDraw(); res(true);
+      }
+    };
+    tone(500, 0, .08, 'triangle', .08);
+    requestAnimationFrame(frame);
+  });
+}
+function padPos(e) { const r = $('#abcCv').getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+$('#abcCv').addEventListener('pointerdown', e => {
+  e.preventDefault();
+  if (PAD.busy || PAD.pid !== null || ABCW.locked) return;
+  PAD.pid = e.pointerId;
+  try { $('#abcCv').setPointerCapture(e.pointerId); } catch (_) {}
+  PAD.overlay = null;
+  PAD.cur = [padPos(e)]; PAD.strokes.push(PAD.cur); padDraw();
+});
+$('#abcCv').addEventListener('pointermove', e => {
+  if (e.pointerId !== PAD.pid || !PAD.cur) return;
+  const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+  for (const ev of evs) PAD.cur.push(padPos(ev));
+  const ctx = $('#abcCv').getContext('2d'), s = PAD.cur;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1c7ed6'; ctx.lineWidth = Math.max(6, PAD.u * 5.5);
+  padStrokePath(ctx, s.slice(-evs.length - 1));
+});
+const padUp = e => { if (e.pointerId !== PAD.pid) return; PAD.pid = null; PAD.cur = null; };
+$('#abcCv').addEventListener('pointerup', padUp);
+$('#abcCv').addEventListener('pointercancel', padUp);
+const padInk = () => PAD.strokes.reduce((a, s) => a + s.slice(1).reduce((b, p, i) => b + Math.hypot(p.x - s[i].x, p.y - s[i].y), 0), 0);
+// Para repasar: cuánto de la guía cubrió y cuánto de su tinta quedó sobre la guía
+function padTraceScore(def) {
+  const guide = padLetterPx(def).flat(), ink = PAD.strokes.flat();
+  if (!ink.length) return { cover: 0, precise: 0 };
+  const tol = PAD.u * 13;
+  const near = (p, set, t) => set.some(q => (q.x - p.x) ** 2 + (q.y - p.y) ** 2 < t * t);
+  const g = guide.filter((_, i) => i % 2 === 0), k = ink.filter((_, i) => i % 2 === 0);
+  return { cover: g.filter(p => near(p, ink, tol)).length / g.length, precise: k.filter(p => near(p, guide, tol * 1.5)).length / k.length };
+}
+// Miniatura SVG de lo que escribió
+function abcThumb(strokes) {
+  const pts = strokes.flat();
+  if (!pts.length) return '<svg viewBox="0 0 10 10"></svg>';
+  const minX = Math.min(...pts.map(p => p.x)), maxX = Math.max(...pts.map(p => p.x)), minY = Math.min(...pts.map(p => p.y)), maxY = Math.max(...pts.map(p => p.y));
+  const s = Math.max(maxX - minX, maxY - minY) || 1, pad = s * .12;
+  const d = strokes.map(st => 'M' + st.map(p => `${(p.x - minX + pad).toFixed(1)} ${(p.y - minY + pad).toFixed(1)}`).join('L')).join('');
+  return `<svg viewBox="0 0 ${(maxX - minX + 2 * pad).toFixed(1)} ${(maxY - minY + 2 * pad).toFixed(1)}"><path d="${d}" fill="none" stroke="#1c7ed6" stroke-width="${(s * .07).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+/* ---------- menú ABC ---------- */
+const ABCW = { mode: 'learn', list: [], i: 0, step: 1, locked: false, results: [], answered: false };
+function abcLetters(caseMode) {
+  return caseMode === 'lower' ? ABC_KEYS.map(k => k.toLowerCase()) : caseMode === 'both' ? ABC_KEYS.flatMap(k => [k, k.toLowerCase()]) : ABC_KEYS.slice();
+}
+const abcStatKey = ch => S.abcCase === 'both' ? ch.toUpperCase() : ch;
+const abcWeak = st => st && (st.last === false || (st.t >= 2 && st.ok / st.t < .7));
+function renderAbcHub() {
+  $('#abcCase').innerHTML = [['upper', 'ABC', 'Mayúsculas'], ['lower', 'abc', 'Minúsculas'], ['both', 'Aa', 'Cualquiera']].map(([k, em, label]) =>
+    `<button class="opt ${S.abcCase === k ? 'sel' : ''}" data-case="${k}"><span class="em abcEm">${em}</span>${label}</button>`).join('');
+  $('#abcCount').innerHTML = [5, 10, 26].map(n => `<button class="opt ${S.abcN === n ? 'sel' : ''}" data-n="${n}"><span class="em abcEm">${n}</span>letras</button>`).join('') +
+    `<button class="opt ${S.abcWeakOnly ? 'sel' : ''}" data-weak="1"><span class="em">🎯</span>Las difíciles</button>`;
+  const keys = S.abcCase === 'lower' ? ABC_KEYS.map(k => k.toLowerCase()) : ABC_KEYS;
+  $('#abcGrid').innerHTML = keys.map(ch => {
+    const st = S.abcStats[abcStatKey(ch)];
+    const label = S.abcCase === 'both' ? ch + ch.toLowerCase() : ch;
+    return `<button class="abcChip ${abcWeak(st) ? 'weak' : ''}" data-l="${ch}"><b>${label}</b><span>${st ? '⭐'.repeat(st.best || 0) || '·' : ''}</span></button>`;
+  }).join('');
+}
+$('#abcCase').addEventListener('click', e => { const b = e.target.closest('[data-case]'); if (!b) return; S.abcCase = b.dataset.case; persist(); sfx.tick(); renderAbcHub(); });
+$('#abcCount').addEventListener('click', e => {
+  const b = e.target.closest('[data-n],[data-weak]'); if (!b) return;
+  if (b.dataset.n) S.abcN = +b.dataset.n; else S.abcWeakOnly = !S.abcWeakOnly;
+  persist(); sfx.tick(); renderAbcHub();
+});
+$('#abcGrid').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) { sfx.tick(); abcStartLearn(b.dataset.l); } });
+$('#abcLearnBtn').addEventListener('click', () => { sfx.tick(); abcStartLearn(null); });
+$('#abcTestBtn').addEventListener('click', () => { sfx.tick(); abcStartTest(); });
+function startAbc() { show('abc'); sayQ([['A B C!', 'en'], ['¡Vamos a escribir las letras!', 'es']]); }
+
+/* ---------- pantalla de escribir: común ---------- */
+function abcOpen(mode) {
+  show('abcw');
+  ABCW.mode = mode; ABCW.locked = false;
+  $('#abcw').dataset.mode = mode;
+  PAD.w = 0; PAD.strokes = []; PAD.guide = null; PAD.overlay = null;
+  requestAnimationFrame(padSize);
+}
+window.addEventListener('resize', () => { if ($('#abcw').classList.contains('active')) padSize(); });
+$('#abcClear').addEventListener('click', () => { if (PAD.busy || ABCW.locked) return; sfx.tick(); PAD.overlay = null; padClear(); });
+$('#abcBack').addEventListener('click', () => {
+  sfx.tick(); PAD.busy = false;
+  if (ABCW.mode === 'test' && ABCW.results.length && ABCW.i < ABCW.list.length) { $('#confirmYes').dataset.go = 'abc'; $('#confirmBox').classList.add('show'); return; }
+  show('abc');
+});
+function abcFeedback(html, ok) {
+  const fb = $('#abcFb');
+  fb.innerHTML = html; fb.className = 'abcFb show ' + (ok ? 'ok' : 'no');
+}
+const abcHideFb = () => { $('#abcFb').className = 'abcFb'; };
+
+/* ---------- LEARN: mira → repasa → escribe solo ---------- */
+function abcStartLearn(letter) {
+  ABCW.list = abcLetters(S.abcCase);
+  ABCW.i = Math.max(0, letter ? ABCW.list.indexOf(letter) : 0);
+  abcOpen('learn');
+  requestAnimationFrame(() => abcLearnStep(1));
+}
+function abcRenderLearnSide() {
+  const ch = ABCW.list[ABCW.i], up = ch.toUpperCase(), [em, word] = ABC_WORD[up];
+  $('#abcTitle').textContent = `📖 ${up} ${up.toLowerCase()}`;
+  $('#abcSide').innerHTML = `<div class="abcBig">${ch}</div><div class="abcPic">${em}</div><div class="abcWord"><u>${word[0].toUpperCase()}</u>${word.slice(1)}</div>`;
+  $('#abcSteps').innerHTML = [['👀', 'Mira'], ['✏️', 'Repasa'], ['🌟', 'Solo']].map(([em, t], k) =>
+    `<button class="abcStep ${ABCW.step === k + 1 ? 'on' : ''} ${ABCW.step > k + 1 ? 'done' : ''}" data-step="${k + 1}">${em} ${t}</button>`).join('');
+  $('#abcScore').textContent = `${ABCW.i + 1} / ${ABCW.list.length}`;
+}
+function abcSayLetter() {
+  const ch = ABCW.list[ABCW.i], up = ch.toUpperCase(), word = ABC_WORD[up][1];
+  sayQ([[`${abcCaseLabel(ch)}. ${abcName(ch)} is for ${word}.`, 'en']]);
+}
+async function abcLearnStep(step) {
+  gen++; PAD.busy = false;
+  const g = gen;
+  ABCW.step = step; ABCW.locked = false;
+  const ch = ABCW.list[ABCW.i];
+  PAD.lower = abcIsLower(ch);
+  abcHideFb(); abcRenderLearnSide();
+  $('#abcNext').hidden = true;
+  $('#abcOk').hidden = step === 1; $('#abcClear').hidden = step === 1;
+  $('#abcGo').hidden = step !== 1;
+  PAD.guide = step === 2 ? abcDef(ch) : null;
+  padSize(); padClear();
+  if (step === 1) {
+    abcSayLetter();
+    await sleep(1600); if (g !== gen) return;
+    await padAnimate(abcDef(ch), true); if (g !== gen) return;
+    say('Now you!', .9, 'en');
+  } else if (step === 2) {
+    sayQ([['Trace the letter.', 'en'], ['Repasa la letra. Empieza en el punto verde.', 'es']]);
+  } else {
+    sayQ([[`Now write ${abcCaseLabel(ch)} by yourself!`, 'en'], ['Ahora escríbela solito, sin ayuda.', 'es']]);
+  }
+}
+$('#abcSteps').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b && !PAD.busy) { sfx.tick(); abcLearnStep(+b.dataset.step); } });
+$('#abcGo').addEventListener('click', () => { sfx.tick(); PAD.busy = false; abcLearnStep(2); });
+$('#abcShow').addEventListener('click', async () => {
+  if (PAD.busy) return;
+  sfx.tick();
+  const ch = ABCW.mode === 'learn' ? ABCW.list[ABCW.i] : null;
+  if (!ch) return;
+  const saved = PAD.guide; abcHideFb();
+  if (!await padAnimate(abcDef(ch), true)) return;
+  PAD.guide = saved; padDraw();
+});
+$('#abcSay').addEventListener('click', () => { sfx.tick(); ABCW.mode === 'learn' ? abcSayLetter() : abcAsk(); });
+$('#abcPrev').addEventListener('click', () => { if (PAD.busy) PAD.busy = false; sfx.flip(); ABCW.i = (ABCW.i - 1 + ABCW.list.length) % ABCW.list.length; abcLearnStep(1); });
+$('#abcFwd').addEventListener('click', () => { if (PAD.busy) PAD.busy = false; sfx.flip(); ABCW.i = (ABCW.i + 1) % ABCW.list.length; abcLearnStep(1); });
+
+function abcRecord(ch, ok, stars) {
+  const k = abcStatKey(ch), st = S.abcStats[k] || { t: 0, ok: 0, best: 0 };
+  st.t++; if (ok) st.ok++; st.last = ok; st.best = Math.max(st.best || 0, stars);
+  S.abcStats[k] = st; persist();
+}
+const abcLooksText = looks => looks ? ` Eso parece una <b>${looks}</b>.` : '';
+async function abcCheckLearn() {
+  const ch = ABCW.list[ABCW.i];
+  if (padInk() < PAD.u * 15) { say('Write the letter first!', .9, 'en'); return; }
+  const g = gen;
+  if (ABCW.step === 2) {
+    const { cover, precise } = padTraceScore(abcDef(ch));
+    const ok = cover >= .65 && precise >= .6;
+    if (ok) {
+      const stars = cover >= .85 && precise >= .85 ? 3 : cover >= .75 && precise >= .72 ? 2 : 1;
+      sfx.good(); abcFeedback(`<div class="fbStars">${'⭐'.repeat(stars)}</div><div>¡Muy bien!</div>`, true);
+      sayQ([[praise(), 'en'], ['¡Ahora sin ayuda!', 'es']]);
+      ABCW.locked = true;
+      await sleep(2200); if (g !== gen) return;
+      abcLearnStep(3);
+    } else {
+      sfx.bad();
+      abcFeedback(`<div class="fbStars">🙂</div><div>${cover < .65 ? '¡Te faltó un pedacito!' : '¡Ojo, te saliste de la guía!'}</div>`, false);
+      say(cover < .65 ? 'Casi. Te faltó un pedacito. Inténtalo otra vez.' : 'Casi. Trata de ir por encima de la guía.');
+      ABCW.locked = true;
+      await sleep(2000); if (g !== gen) return;
+      abcHideFb(); ABCW.locked = false; padClear();
+    }
+  } else if (ABCW.step === 3) {
+    const r = abcEval(PAD.strokes, ch, abcIsLower(ch) ? 'lower' : 'upper');
+    abcRecord(ch, r.ok, r.stars);
+    ABCW.locked = true;
+    if (r.ok) {
+      sfx.win(); confetti(50);
+      abcFeedback(`<div class="fbStars">${'⭐'.repeat(r.stars)}</div><div>¡Excelente! <b>${ch}</b></div>`, true);
+      sayQ([[`${praise()} ${abcCaseLabel(ch)}!`, 'en'], ['¡La escribiste solito!', 'es']]);
+      $('#abcNext').hidden = false; $('#abcOk').hidden = true; $('#abcClear').hidden = true;
+    } else {
+      sfx.bad();
+      abcFeedback(`<div class="fbStars">🤔</div><div>Casi.${abcLooksText(r.looks)} Mira otra vez.</div>`, false);
+      sayQ(r.looks ? [['Casi. Eso parece una', 'es'], [abcName(r.looks), 'en'], ['Mira cómo se hace.', 'es']] : [['Casi. Mira cómo se hace.', 'es']]);
+      await sleep(2300); if (g !== gen) return;
+      abcHideFb();
+      await padAnimate(abcDef(ch), true); if (g !== gen) return;
+      ABCW.locked = false; padClear();
+      say('Now you!', .9, 'en');
+    }
+  }
+}
+
+/* ---------- TEST: escucha la letra en inglés y escríbela sin ayuda ---------- */
+function abcStartTest() {
+  let pool = S.abcCase === 'lower' ? ABC_KEYS.map(k => k.toLowerCase()) : ABC_KEYS.slice();
+  if (S.abcWeakOnly) { const weak = pool.filter(ch => abcWeak(S.abcStats[abcStatKey(ch)])); if (weak.length) pool = weak; }
+  ABCW.list = shuffle(pool).slice(0, Math.min(S.abcN, pool.length));
+  ABCW.i = 0; ABCW.results = [];
+  abcOpen('test');
+  $('#abcSide').innerHTML = '<div class="ear">👂</div><div class="abcWord">Listen and write!</div><div class="abcHint">Escucha y escribe</div>';
+  $('#abcSteps').innerHTML = '';
+  requestAnimationFrame(abcTestNext);
+}
+function abcAsk() {
+  const ch = ABCW.list[ABCW.i];
+  const what = S.abcCase === 'lower' ? `the lowercase letter ${abcName(ch)}` : S.abcCase === 'upper' ? `the capital letter ${abcName(ch)}` : `the letter ${abcName(ch)}`;
+  sayQ([[`Write ${what}.`, 'en']], .85);
+}
+function abcTestNext() {
+  gen++; PAD.busy = false;
+  if (ABCW.i >= ABCW.list.length) { abcTestEnd(); return; }
+  ABCW.locked = false; ABCW.answered = false;
+  PAD.lower = S.abcCase === 'lower'; PAD.guide = null; PAD.overlay = null;
+  abcHideFb(); padSize(); padClear();
+  $('#abcTitle').textContent = `📝 Test`;
+  $('#abcScore').textContent = `${ABCW.i + 1} / ${ABCW.list.length}`;
+  $('#abcNext').hidden = true; $('#abcOk').hidden = false; $('#abcClear').hidden = false; $('#abcGo').hidden = true;
+  const g = gen; setTimeout(() => { if (g === gen) abcAsk(); }, 350);
+}
+async function abcCheckTest() {
+  if (ABCW.answered) return;
+  if (padInk() < PAD.u * 15) { say('Write the letter first!', .9, 'en'); return; }
+  const ch = ABCW.list[ABCW.i];
+  const r = abcEval(PAD.strokes, ch, S.abcCase);
+  ABCW.answered = true; ABCW.locked = true;
+  ABCW.results.push({ ch, ok: r.ok, stars: r.stars, looks: r.looks, strokes: PAD.strokes.map(s => s.map(p => ({ x: Math.round(p.x), y: Math.round(p.y) }))) });
+  abcRecord(ch, r.ok, r.stars);
+  const shown = S.abcCase === 'both' ? ch + ch.toLowerCase() : ch;
+  if (r.ok) {
+    sfx.good();
+    abcFeedback(`<div class="fbStars">${'⭐'.repeat(r.stars)}</div><div>¡Muy bien! <b>${shown}</b></div>`, true);
+    sayQ([[`${praise()} ${abcName(ch)}!`, 'en']]);
+  } else {
+    sfx.bad();
+    abcFeedback(`<div class="fbStars">❌</div><div>${r.looks ? `Parece una <b>${r.looks}</b>. ` : ''}Así es la <b>${shown}</b>:</div>`, false);
+    sayQ([['Oops!', 'en'], ['Así se escribe la', 'es'], [abcName(ch), 'en']]);
+    PAD.overlay = abcDef(ch); padDraw();
+  }
+  $('#abcOk').hidden = true; $('#abcClear').hidden = true; $('#abcNext').hidden = false;
+}
+function abcTestEnd() {
+  const R = ABCW.results, good = R.filter(x => x.ok).length;
+  const pct = good / R.length;
+  $('#abcResT').textContent = pct === 1 ? '¡Perfecto! 🏆' : pct >= .8 ? '¡Muy bien! 🌟' : pct >= .5 ? '¡Bien! Sigue practicando 💪' : '¡A practicar! 📖';
+  $('#abcResScore').textContent = `${good} / ${R.length}`;
+  $('#abcResGrid').innerHTML = R.map(x => `<div class="abcRes ${x.ok ? 'ok' : 'no'}"><div class="th">${abcThumb(x.strokes)}</div><div class="lb">${x.ok ? '✅' : '❌'} ${S.abcCase === 'both' ? x.ch + x.ch.toLowerCase() : x.ch}</div></div>`).join('');
+  $('#abcRetry').hidden = good === R.length;
+  $('#abcResBox').classList.add('show');
+  if (pct >= .8) { sfx.win(); confetti(); }
+  sayQ([[`You got ${good} out of ${R.length}!`, 'en'], [pct >= .8 ? '¡Excelente trabajo!' : '¡Vamos a practicar las que faltaron!', 'es']]);
+}
+$('#abcRetry').addEventListener('click', () => {
+  sfx.tick();
+  const miss = ABCW.results.filter(x => !x.ok).map(x => x.ch);
+  $('#abcResBox').classList.remove('show');
+  ABCW.list = shuffle(miss); ABCW.i = 0; ABCW.results = [];
+  abcTestNext();
+});
+$('#abcResLearn').addEventListener('click', () => {
+  sfx.tick();
+  const miss = ABCW.results.filter(x => !x.ok).map(x => x.ch);
+  $('#abcResBox').classList.remove('show');
+  abcStartLearn(miss[0] || null);
+});
+$('#abcResHub').addEventListener('click', () => { sfx.tick(); show('abc'); });
+$('#abcAgain').addEventListener('click', () => { sfx.tick(); abcStartTest(); });
+
+$('#abcOk').addEventListener('click', () => { if (PAD.busy || ABCW.locked) return; sfx.tick(); ABCW.mode === 'learn' ? abcCheckLearn() : abcCheckTest(); });
+$('#abcNext').addEventListener('click', () => {
+  sfx.tick();
+  if (ABCW.mode === 'learn') { ABCW.i = (ABCW.i + 1) % ABCW.list.length; abcLearnStep(1); }
+  else { ABCW.i++; abcTestNext(); }
+});
+
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }

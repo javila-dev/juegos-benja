@@ -2043,47 +2043,145 @@ function padGuide(ctx, def, color = '#e9ecef', numbers = true) {
 function padDraw() {
   const ctx = $('#abcCv').getContext('2d');
   padPaper(ctx);
-  if (PAD.guide) padGuide(ctx, PAD.guide);
+  if (TR.on) padTraceGuide(ctx);
+  else if (PAD.guide) padGuide(ctx, PAD.guide);
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.strokeStyle = '#1c7ed6'; ctx.lineWidth = Math.max(6, PAD.u * 5.5);
   PAD.strokes.forEach(s => padStrokePath(ctx, s));
   if (PAD.overlay) { ctx.globalAlpha = .85; padGuide(ctx, PAD.overlay, '#69db7c', false); ctx.globalAlpha = 1; }
 }
 function padClear() { PAD.strokes = []; PAD.cur = null; padDraw(); }
-// Animación del trazo correcto, trazo por trazo, con el lápiz
-function padAnimate(def, keepGuide) {
+// Espera a que la voz termine de hablar (máximo ms)
+async function waitSpeech(ms = 4000) {
+  const t0 = Date.now();
+  await sleep(250);
+  while ('speechSynthesis' in window && speechSynthesis.speaking && Date.now() - t0 < ms) await sleep(120);
+}
+const EN_COUNT = ['one', 'two', 'three', 'four', 'five'];
+const padPtsLen = s => s.slice(1).reduce((a, p, i) => a + Math.hypot(p.x - s[i].x, p.y - s[i].y), 0);
+// dibuja el lápiz con la punta en (x, y)
+function padPencil(ctx, x, y) {
+  ctx.font = `${Math.round(PAD.u * 20)}px "Apple Color Emoji","Noto Color Emoji",sans-serif`;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText('✏️', x - PAD.u * 3, y + PAD.u * 3);
+}
+function padStartDot(ctx, p, n, pulse = 1) {
+  ctx.fillStyle = '#40c057'; ctx.beginPath(); ctx.arc(p.x, p.y, PAD.u * 7 * pulse, 0, 7); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = `900 ${Math.round(PAD.u * 9)}px ui-rounded,system-ui,sans-serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(n, p.x, p.y + PAD.u * .5);
+}
+// Animación del trazo correcto: despacio, trazo por trazo, mostrando dónde empieza cada uno
+async function padAnimate(def, keepGuide) {
   const g = gen;
   PAD.busy = true; PAD.strokes = []; PAD.overlay = null;
   const strokes = padLetterPx(def);
-  const speed = PAD.u * 1.1; // píxeles por frame
-  let si = 0, pi = 0;
-  return new Promise(res => {
-    const frame = () => {
-      if (g !== gen || !PAD.busy) { PAD.busy = false; res(false); return; }
-      const ctx = $('#abcCv').getContext('2d');
-      padPaper(ctx);
-      if (keepGuide) padGuide(ctx, def);
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.strokeStyle = '#7048e8'; ctx.lineWidth = PAD.u * 8;
-      for (let k = 0; k < si; k++) padStrokePath(ctx, strokes[k]);
-      if (si < strokes.length) {
-        const s = strokes[si];
-        let adv = 0;
-        while (pi < s.length - 1 && adv < speed * 3) { adv += Math.hypot(s[pi + 1].x - s[pi].x, s[pi + 1].y - s[pi].y); pi++; }
-        padStrokePath(ctx, s.slice(0, pi + 1));
-        const tip = s[pi];
-        ctx.font = `${Math.round(PAD.u * 20)}px "Apple Color Emoji","Noto Color Emoji",sans-serif`;
-        ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText('✏️', tip.x - PAD.u * 3, tip.y + PAD.u * 3);
-        if (pi >= s.length - 1) { si++; pi = 0; if (si < strokes.length) tone(500 + si * 120, 0, .08, 'triangle', .08); }
-        requestAnimationFrame(frame);
-      } else {
-        PAD.busy = false; padDraw(); res(true);
-      }
-    };
-    tone(500, 0, .08, 'triangle', .08);
-    requestAnimationFrame(frame);
-  });
+  const alive = () => g === gen && PAD.busy;
+  const paint = (si, pi, dot) => {
+    const ctx = $('#abcCv').getContext('2d');
+    padPaper(ctx);
+    if (keepGuide) padGuide(ctx, def, '#e9ecef', false);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#7048e8'; ctx.lineWidth = PAD.u * 8;
+    for (let k = 0; k < si; k++) padStrokePath(ctx, strokes[k]);
+    const s = strokes[si];
+    if (pi > 0) padStrokePath(ctx, s.slice(0, pi + 1));
+    if (dot) padStartDot(ctx, s[0], si + 1, dot);
+    padPencil(ctx, s[pi].x, s[pi].y);
+  };
+  for (let si = 0; si < strokes.length; si++) {
+    const s = strokes[si];
+    // 1) muestra el punto donde empieza este trazo (y dice el número)
+    tone(500 + si * 120, 0, .1, 'triangle', .1);
+    if (strokes.length > 1) say(EN_COUNT[si] || String(si + 1), .9, 'en');
+    const t0 = performance.now();
+    while (performance.now() - t0 < 900) {
+      paint(si, 0, 1 + .18 * Math.sin((performance.now() - t0) / 90));
+      await new Promise(r => requestAnimationFrame(r));
+      if (!alive()) { PAD.busy = false; return false; }
+    }
+    // 2) dibuja el trazo despacio (unos 60 puntos de letra por segundo)
+    const len = padPtsLen(s), dur = Math.max(900, len / (PAD.u * 60) * 1000), t1 = performance.now();
+    const cum = [0]; for (let i = 1; i < s.length; i++) cum.push(cum[i - 1] + Math.hypot(s[i].x - s[i - 1].x, s[i].y - s[i - 1].y));
+    let pi = 0;
+    while (pi < s.length - 1) {
+      const want = Math.min(1, (performance.now() - t1) / dur) * len;
+      while (pi < s.length - 1 && cum[pi + 1] <= want) pi++;
+      paint(si, pi, 0);
+      await new Promise(r => requestAnimationFrame(r));
+      if (!alive()) { PAD.busy = false; return false; }
+      if (want >= len) pi = s.length - 1;
+    }
+    paint(si, s.length - 1, 0);
+    await sleep(450);
+    if (!alive()) { PAD.busy = false; return false; }
+  }
+  PAD.busy = false; padDraw(); return true;
 }
+
+/* ---------- Repasar: un trazo a la vez, siguiendo la estrellita ---------- */
+const TR = { on: false, def: null, i: 0, g: 0, t0: 0, lastOops: 0 };
+const TR_COLORS = ['#ff6b6b', '#4dabf7', '#ffa94d', '#be4bdb', '#40c057'];
+function traceStart(def) {
+  TR.on = true; TR.def = def; TR.i = 0; TR.g = gen; TR.t0 = performance.now();
+  PAD.strokes = [];
+  const loop = () => { if (!TR.on || TR.g !== gen) { TR.on = false; return; } padDraw(); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+function padTraceGuide(ctx) {
+  const strokes = padLetterPx(TR.def), now = performance.now();
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // los que faltan: muy suaves
+  ctx.strokeStyle = '#f1f3f5'; ctx.lineWidth = PAD.u * 14;
+  strokes.forEach((s, k) => { if (k > TR.i) padStrokePath(ctx, s); });
+  // los que ya hizo: de colores
+  ctx.lineWidth = PAD.u * 12;
+  strokes.forEach((s, k) => { if (k < TR.i) { ctx.strokeStyle = TR_COLORS[k % TR_COLORS.length]; padStrokePath(ctx, s); } });
+  const s = strokes[TR.i];
+  if (!s) return;
+  // el que toca ahora: camino gris ancho
+  ctx.strokeStyle = '#dee2e6'; ctx.lineWidth = PAD.u * 16; padStrokePath(ctx, s);
+  // estrellita que recorre el camino para mostrar por dónde ir (se esconde mientras él dibuja)
+  if (PAD.pid === null) {
+    const len = padPtsLen(s), dur = Math.max(1000, len / (PAD.u * 60) * 1000);
+    const t = (now - TR.t0) % (dur + 1200);
+    const f = Math.min(1, Math.max(0, (t - 500) / dur));
+    let k = 0, acc = 0;
+    while (k < s.length - 1 && acc + Math.hypot(s[k + 1].x - s[k].x, s[k + 1].y - s[k].y) <= f * len) { acc += Math.hypot(s[k + 1].x - s[k].x, s[k + 1].y - s[k].y); k++; }
+    if (k > 0) { ctx.strokeStyle = 'rgba(255,212,59,.55)'; ctx.lineWidth = PAD.u * 9; padStrokePath(ctx, s.slice(0, k + 1)); }
+    padStartDot(ctx, s[0], TR.i + 1, 1 + .15 * Math.sin(now / 160));
+    ctx.font = `${Math.round(PAD.u * 17)}px "Apple Color Emoji","Noto Color Emoji",sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (f > 0) ctx.fillText('⭐', s[k].x, s[k].y);
+    else { ctx.textBaseline = 'top'; ctx.fillText('👆', s[0].x + PAD.u * 9, s[0].y + PAD.u * 6); }
+  } else padStartDot(ctx, s[0], TR.i + 1);
+}
+// Al levantar el dedo: ¿completó el trazo que tocaba?
+async function traceCheck() {
+  if (!TR.on || !PAD.strokes.length) return;
+  const strokes = padLetterPx(TR.def), s = strokes[TR.i], last = PAD.strokes[PAD.strokes.length - 1];
+  const tol = PAD.u * 14, ink = PAD.strokes.flat();
+  const near = (p, set, t) => set.some(q => (q.x - p.x) ** 2 + (q.y - p.y) ** 2 < t * t);
+  const cover = s.filter(p => near(p, ink, tol)).length / s.length;
+  const prec = last.filter(p => near(p, s, tol * 1.6)).length / last.length;
+  if (prec < .5) {
+    // se salió del camino: borra ese rayón y le recuerda con cariño
+    PAD.strokes.pop(); tone(300, 0, .15, 'sine', .08);
+    if (performance.now() - TR.lastOops > 4000) { TR.lastOops = performance.now(); say('¡Sigue la estrellita!'); }
+    TR.t0 = performance.now();
+    return;
+  }
+  if (cover < .7) return; // todavía va por la mitad
+  // ¡trazo listo! se pinta de color
+  PAD.strokes = []; TR.i++; TR.t0 = performance.now();
+  if (TR.i < strokes.length) { [660, 880].forEach((f, k) => tone(f, k * .08, .15, 'triangle', .12)); return; }
+  const g = gen;
+  ABCW.locked = true;
+  sfx.good(); confetti(40);
+  abcFeedback('<div class="fbStars">⭐⭐⭐</div><div>¡Muy bien!</div>', true);
+  sayQ([[praise(), 'en'], ['¡Ahora tú solito!', 'es']]);
+  await sleep(2600); if (g !== gen) return;
+  abcLearnStep(3);
+}
+
 function padPos(e) { const r = $('#abcCv').getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
 $('#abcCv').addEventListener('pointerdown', e => {
   e.preventDefault();
@@ -2101,7 +2199,7 @@ $('#abcCv').addEventListener('pointermove', e => {
   ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1c7ed6'; ctx.lineWidth = Math.max(6, PAD.u * 5.5);
   padStrokePath(ctx, s.slice(-evs.length - 1));
 });
-const padUp = e => { if (e.pointerId !== PAD.pid) return; PAD.pid = null; PAD.cur = null; };
+const padUp = e => { if (e.pointerId !== PAD.pid) return; PAD.pid = null; PAD.cur = null; if (TR.on) traceCheck(); };
 $('#abcCv').addEventListener('pointerup', padUp);
 $('#abcCv').addEventListener('pointercancel', padUp);
 const padInk = () => PAD.strokes.reduce((a, s) => a + s.slice(1).reduce((b, p, i) => b + Math.hypot(p.x - s[i].x, p.y - s[i].y), 0), 0);
@@ -2163,7 +2261,11 @@ function abcOpen(mode) {
   requestAnimationFrame(padSize);
 }
 window.addEventListener('resize', () => { if ($('#abcw').classList.contains('active')) padSize(); });
-$('#abcClear').addEventListener('click', () => { if (PAD.busy || ABCW.locked) return; sfx.tick(); PAD.overlay = null; padClear(); });
+$('#abcClear').addEventListener('click', () => {
+  if (PAD.busy || ABCW.locked) return; sfx.tick(); PAD.overlay = null;
+  if (TR.on) { TR.i = 0; TR.t0 = performance.now(); }
+  padClear();
+});
 $('#abcBack').addEventListener('click', () => {
   sfx.tick(); PAD.busy = false;
   if (ABCW.mode === 'test' && ABCW.results.length && ABCW.i < ABCW.list.length) { $('#confirmYes').dataset.go = 'abc'; $('#confirmBox').classList.add('show'); return; }
@@ -2195,26 +2297,28 @@ function abcSayLetter() {
   sayQ([[`${abcCaseLabel(ch)}. ${abcName(ch)} is for ${word}.`, 'en']]);
 }
 async function abcLearnStep(step) {
-  gen++; PAD.busy = false;
+  gen++; PAD.busy = false; TR.on = false;
   const g = gen;
   ABCW.step = step; ABCW.locked = false;
   const ch = ABCW.list[ABCW.i];
   PAD.lower = abcIsLower(ch);
   abcHideFb(); abcRenderLearnSide();
   $('#abcNext').hidden = true;
-  $('#abcOk').hidden = step === 1; $('#abcClear').hidden = step === 1;
+  $('#abcOk').hidden = step !== 3; $('#abcClear').hidden = step === 1;
   $('#abcGo').hidden = step !== 1;
   PAD.guide = step === 2 ? abcDef(ch) : null;
   padSize(); padClear();
   if (step === 1) {
     abcSayLetter();
-    await sleep(1600); if (g !== gen) return;
+    await waitSpeech(); if (g !== gen) return;
+    await sleep(300); if (g !== gen) return;
     await padAnimate(abcDef(ch), true); if (g !== gen) return;
-    say('Now you!', .9, 'en');
+    sayQ([['¡Ahora tú! Toca el lápiz.', 'es']]);
   } else if (step === 2) {
-    sayQ([['Trace the letter.', 'en'], ['Repasa la letra. Empieza en el punto verde.', 'es']]);
+    traceStart(abcDef(ch));
+    sayQ([['¡Tu turno! Pon el dedo en el puntico verde y sigue la estrellita.', 'es']]);
   } else {
-    sayQ([[`Now write ${abcCaseLabel(ch)} by yourself!`, 'en'], ['Ahora escríbela solito, sin ayuda.', 'es']]);
+    sayQ([['¡Ahora tú solito!', 'es'], [`Write ${abcName(ch)}!`, 'en']]);
   }
 }
 $('#abcSteps').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b && !PAD.busy) { sfx.tick(); abcLearnStep(+b.dataset.step); } });
@@ -2224,6 +2328,7 @@ $('#abcShow').addEventListener('click', async () => {
   sfx.tick();
   const ch = ABCW.mode === 'learn' ? ABCW.list[ABCW.i] : null;
   if (!ch) return;
+  if (ABCW.step === 2) { abcLearnStep(1); return; }
   const saved = PAD.guide; abcHideFb();
   if (!await padAnimate(abcDef(ch), true)) return;
   PAD.guide = saved; padDraw();
@@ -2237,10 +2342,10 @@ function abcRecord(ch, ok, stars) {
   st.t++; if (ok) st.ok++; st.last = ok; st.best = Math.max(st.best || 0, stars);
   S.abcStats[k] = st; persist();
 }
-const abcLooksText = looks => looks ? ` Eso parece una <b>${looks}</b>.` : '';
+const abcLooksText = looks => looks ? ` Parece una <b>${looks}</b>` : '';
 async function abcCheckLearn() {
   const ch = ABCW.list[ABCW.i];
-  if (padInk() < PAD.u * 15) { say('Write the letter first!', .9, 'en'); return; }
+  if (padInk() < PAD.u * 15) { say('¡Primero escribe la letra!'); return; }
   const g = gen;
   if (ABCW.step === 2) {
     const { cover, precise } = padTraceScore(abcDef(ch));
@@ -2271,13 +2376,14 @@ async function abcCheckLearn() {
       $('#abcNext').hidden = false; $('#abcOk').hidden = true; $('#abcClear').hidden = true;
     } else {
       sfx.bad();
-      abcFeedback(`<div class="fbStars">🤔</div><div>Casi.${abcLooksText(r.looks)} Mira otra vez.</div>`, false);
-      sayQ(r.looks ? [['Casi. Eso parece una', 'es'], [abcName(r.looks), 'en'], ['Mira cómo se hace.', 'es']] : [['Casi. Mira cómo se hace.', 'es']]);
-      await sleep(2300); if (g !== gen) return;
+      abcFeedback(`<div class="fbStars">🤔</div><div>¡Casi!${abcLooksText(r.looks)}</div>`, false);
+      sayQ(r.looks ? [['¡Casi! Parece una', 'es'], [abcName(r.looks), 'en'], ['Mira cómo es.', 'es']] : [['¡Casi! Mira cómo es.', 'es']]);
+      await waitSpeech(); if (g !== gen) return;
+      await sleep(400); if (g !== gen) return;
       abcHideFb();
       await padAnimate(abcDef(ch), true); if (g !== gen) return;
       ABCW.locked = false; padClear();
-      say('Now you!', .9, 'en');
+      say('¡Ahora tú otra vez!');
     }
   }
 }
@@ -2311,7 +2417,7 @@ function abcTestNext() {
 }
 async function abcCheckTest() {
   if (ABCW.answered) return;
-  if (padInk() < PAD.u * 15) { say('Write the letter first!', .9, 'en'); return; }
+  if (padInk() < PAD.u * 15) { say('¡Primero escribe la letra!'); return; }
   const ch = ABCW.list[ABCW.i];
   const r = abcEval(PAD.strokes, ch, S.abcCase);
   ABCW.answered = true; ABCW.locked = true;
